@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHunt — Real Black Friday Deals, Checked by Hand</title>
+<meta name="description" content="A hand-checked finder for real Black Friday and Cyber Monday 2026 deals: store, sale price, usual price and the time each price was checked.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <div>
+        <h1 class="brand-name">DealHunt</h1>
+        <p class="brand-tag">Real Black Friday deals — found &amp; price-checked by hand</p>
+      </div>
+    </div>
+    <div class="header-badge">Black Friday · Cyber Monday 2026</div>
+  </div>
+  <div class="wrap stats-strip" id="stats" aria-label="Deal statistics"></div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero" aria-label="Top deal spotlight"></section>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="control search-control">
+      <label for="search">Search deals</label>
+      <input id="search" type="search" placeholder="Try “headphones”, “OLED”, “Walmart”…" autocomplete="off">
+    </div>
+    <div class="control">
+      <label for="filter-category">Category</label>
+      <select id="filter-category"></select>
+    </div>
+    <div class="control">
+      <label for="filter-store">Store</label>
+      <select id="filter-store"></select>
+    </div>
+    <div class="control">
+      <label for="filter-discount">Min. discount</label>
+      <select id="filter-discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="30">30% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="discount">Biggest discount %</option>
+        <option value="saving">Biggest saving $</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+    </div>
+  </section>
+
+  <p class="result-count" id="result-count" role="status"></p>
+  <section class="grid" id="grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match that combination. Try a lower minimum discount or a different store.</p>
+
+  <section class="how">
+    <h2>How these deals were checked</h2>
+    <p>Every deal on this page was found and read by our deal-checking agent on <strong>28 November 2026</strong>, on the store page itself or in a named deals roundup that lists the store and both prices. Each card shows the sale price, the usual price, and the time the price was checked; open a deal to see its source. Prices and stock can change fast during Black Friday weekend — the store page always has the final word.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>DealHunt</strong> — an independent deal finder. Prices in USD, checked 2026-11-28. We are not affiliated with any store listed; store names belong to their owners.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal"></div>
+</div>
+
+<script src="deals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

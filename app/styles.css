@@ -1,0 +1,215 @@
+/* DealHunt — dark "midnight sale" theme, vivid amber accent. No external assets. */
+:root {
+  --bg: #0a0d13;
+  --bg-soft: #10141d;
+  --card: #141926;
+  --card-edge: #232b3f;
+  --ink: #f2f5fb;
+  --ink-dim: #9aa7bd;
+  --ink-faint: #64718c;
+  --accent: #ff8a00;
+  --accent-2: #ffc233;
+  --accent-ink: #1a1200;
+  --hot: #ff4757;
+  --great: #ff8a00;
+  --good: #2ed573;
+  --ok: #7d8aa5;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 480px at 85% -120px, rgba(255, 138, 0, 0.16), transparent 60%),
+    radial-gradient(900px 420px at -10% 0, rgba(64, 93, 230, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+
+/* ---------- header ---------- */
+.site-header {
+  border-bottom: 1px solid var(--card-edge);
+  background: linear-gradient(180deg, rgba(255, 138, 0, 0.07), transparent);
+  padding: 1.4rem 0 1.1rem;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.8rem; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  box-shadow: var(--shadow);
+}
+.brand-name { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; line-height: 1; }
+.brand-tag { margin: 0.25rem 0 0; color: var(--ink-dim); font-size: 0.92rem; }
+.header-badge {
+  border: 1px solid var(--accent);
+  color: var(--accent-2);
+  padding: 0.4rem 0.8rem; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  background: rgba(255, 138, 0, 0.08);
+}
+
+.stats-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.7rem;
+  margin-top: 1.1rem;
+}
+.stat {
+  background: var(--bg-soft); border: 1px solid var(--card-edge);
+  border-radius: var(--radius); padding: 0.65rem 0.9rem;
+}
+.stat b { display: block; font-size: 1.35rem; line-height: 1.15; color: var(--ink); }
+.stat span { font-size: 0.78rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---------- hero ---------- */
+.hero { margin-top: 1.4rem; }
+.hero-card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 150px 1fr auto; gap: 1.4rem; align-items: center;
+  background: linear-gradient(120deg, #1a1408, var(--card) 55%);
+  border: 1px solid var(--accent);
+  border-radius: 20px; padding: 1.5rem 1.6rem;
+  box-shadow: var(--shadow);
+}
+.hero-card::after {
+  content: ""; position: absolute; inset: auto -60px -90px auto;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 194, 51, 0.25), transparent 65%);
+  pointer-events: none;
+}
+.hero-kicker { margin: 0 0 0.3rem; color: var(--accent-2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
+.hero-title { margin: 0; font-size: 1.65rem; line-height: 1.2; letter-spacing: -0.01em; }
+.hero-meta { margin: 0.45rem 0 0; color: var(--ink-dim); font-size: 0.95rem; }
+.hero-art { color: var(--accent-2); display: grid; place-items: center; }
+.hero-price { text-align: right; position: relative; z-index: 1; }
+.hero-price .now { display: block; font-size: 2.3rem; font-weight: 800; color: var(--accent-2); line-height: 1; }
+.hero-price .was { display: block; color: var(--ink-dim); text-decoration: line-through; margin-top: 0.3rem; }
+.hero-price .save { display: inline-block; margin-top: 0.55rem; background: var(--hot); color: #fff; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.9rem; }
+.hero-cta { margin-top: 0.9rem; }
+
+/* ---------- controls ---------- */
+.controls {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 0.8rem;
+  margin-top: 1.6rem;
+  background: var(--bg-soft); border: 1px solid var(--card-edge);
+  border-radius: var(--radius); padding: 1rem;
+}
+.control label { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 0.35rem; }
+.control input, .control select {
+  width: 100%; padding: 0.6rem 0.7rem; border-radius: 10px;
+  border: 1px solid var(--card-edge); background: var(--card); color: var(--ink);
+  font-size: 0.97rem;
+}
+.control input:focus, .control select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+.result-count { color: var(--ink-dim); margin: 1.1rem 0 0.6rem; font-size: 0.95rem; }
+.result-count b { color: var(--ink); }
+
+/* ---------- deal grid & cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius);
+  padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem;
+  cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--accent); outline: none; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+.card-art {
+  width: 58px; height: 58px; border-radius: 12px; flex: none;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, rgba(255, 138, 0, 0.18), rgba(255, 194, 51, 0.05));
+  color: var(--accent-2); border: 1px solid rgba(255, 138, 0, 0.35);
+}
+.pct-badge {
+  background: var(--accent); color: var(--accent-ink); font-weight: 800;
+  padding: 0.22rem 0.55rem; border-radius: 999px; font-size: 0.85rem; white-space: nowrap;
+}
+.card h3 { margin: 0; font-size: 1.04rem; line-height: 1.3; }
+.store-line { margin: 0; color: var(--ink-dim); font-size: 0.88rem; }
+.store-line b { color: var(--ink); }
+.price-row { display: flex; align-items: baseline; gap: 0.55rem; margin-top: auto; }
+.price-now { font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+.price-was { color: var(--ink-faint); text-decoration: line-through; font-size: 0.95rem; }
+.save-line { margin: 0; color: var(--good); font-weight: 600; font-size: 0.9rem; }
+.signal { display: flex; gap: 0.5rem; align-items: flex-start; border-top: 1px dashed var(--card-edge); padding-top: 0.55rem; }
+.signal-tag { flex: none; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; padding: 0.18rem 0.5rem; border-radius: 6px; color: #0b0e14; margin-top: 0.1rem; }
+.signal-tag.hot { background: var(--hot); color: #fff; }
+.signal-tag.great { background: var(--great); }
+.signal-tag.good { background: var(--good); }
+.signal-tag.ok { background: var(--ok); color: #fff; }
+.signal p { margin: 0; font-size: 0.84rem; color: var(--ink-dim); }
+.checked-line { margin: 0; font-size: 0.78rem; color: var(--ink-faint); }
+.card .details-hint { font-size: 0.82rem; color: var(--accent-2); font-weight: 600; }
+
+.empty { color: var(--ink-dim); background: var(--bg-soft); border: 1px dashed var(--card-edge); border-radius: var(--radius); padding: 1.2rem; text-align: center; }
+
+/* ---------- how / footer ---------- */
+.how { margin: 2.4rem 0 0; background: var(--bg-soft); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 1.2rem 1.4rem; }
+.how h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.how p { margin: 0; color: var(--ink-dim); }
+.site-footer { border-top: 1px solid var(--card-edge); margin-top: 2.4rem; padding: 1.2rem 0 2rem; color: var(--ink-faint); font-size: 0.88rem; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink); font-weight: 800; font-size: 0.98rem;
+  padding: 0.65rem 1.2rem; border-radius: 10px;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn-ghost {
+  background: transparent; color: var(--ink); border: 1px solid var(--card-edge);
+}
+
+/* ---------- modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(4, 6, 10, 0.72);
+  display: grid; place-items: center; padding: 1rem; z-index: 50;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  background: var(--card); border: 1px solid var(--card-edge); border-radius: 18px;
+  width: min(560px, 100%); max-height: 88vh; overflow: auto; padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.modal-head { display: flex; gap: 1rem; align-items: flex-start; }
+.modal-head h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; flex: 1; }
+.modal-close {
+  flex: none; width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--card-edge); background: var(--bg-soft); color: var(--ink); font-size: 1.05rem;
+}
+.modal-art { margin: 1rem 0; height: 110px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(140deg, rgba(255,138,0,0.2), rgba(255,194,51,0.04)); color: var(--accent-2); border: 1px solid rgba(255,138,0,0.35); }
+.modal dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.1rem; margin: 1rem 0; }
+.modal dt { color: var(--ink-dim); font-size: 0.88rem; }
+.modal dd { margin: 0; font-weight: 600; }
+.modal .bar { height: 10px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--card-edge); overflow: hidden; margin: 0.4rem 0 0.2rem; }
+.modal .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.modal-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.modal .fineprint { color: var(--ink-faint); font-size: 0.82rem; margin-top: 1rem; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .stats-strip { grid-template-columns: repeat(3, 1fr); }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .search-control { grid-column: 1 / -1; }
+  .hero-card { grid-template-columns: 1fr; text-align: left; }
+  .hero-art { display: none; }
+  .hero-price { text-align: left; }
+}
+@media (max-width: 560px) {
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .controls { grid-template-columns: 1fr; }
+  .brand-name { font-size: 1.55rem; }
+  .hero-title { font-size: 1.3rem; }
+  .hero-price .now { font-size: 1.9rem; }
+}
